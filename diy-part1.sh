@@ -23,5 +23,4 @@
  #echo 'src-git Modem https://github.com/4IceG/luci-app-modemband.git' >>feeds.conf.default
  #echo 'src-git SMS https://github.com/4IceG/luci-app-sms-tool.git' >>feeds.conf.default
  #echo 'src-git atinout https://github.com/4IceG/luci-app-atinout-mod.git' >>feeds.conf.default
-sed -i '$a src-git modem https://github.com/kiddin9/kwrt-packages.git' feeds.conf.default
 

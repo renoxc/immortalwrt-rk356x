@@ -720,7 +720,7 @@
 		pinctrl-0 = <&pcie2x1_reset_h>;
 		//for kernel.dts
 		rockchip,perst-inactive-ms = <500>;
-		status = "okay";
+		status = "disabled";
 };
 
 &mdio0 {
@@ -767,7 +767,7 @@
 &gmac1 {
 	assigned-clocks = <&cru SCLK_GMAC1_RX_TX>;
 	assigned-clock-parents = <&gmac1_xpcsclk>;
-	status = "okay";
+	status = "disabled";
 	phy-mode = "sgmii";
 	rockchip,pipegrf = <&pipegrf>;
 	rockchip,xpcs = <&xpcs>;
@@ -982,15 +982,7 @@
 };
 
 &sfc {
-	status = "okay";
-
-	flash@0 {
-		compatible = "spi-nor";
-		reg = <0>;
-		spi-max-frequency = <25000000>;
-		spi-rx-bus-width = <4>;
-		spi-tx-bus-width = <1>;
-	};
+	status = "disabled";
 };
 
 &rng {
