@@ -23,7 +23,7 @@ permissions:
 
 env:
   REPO_URL: https://github.com/zhoufuli/immortalwrt-rk356x.git
-  REPO_BRANCH: master
+  REPO_BRANCH: main
   FEEDS_CONF: feeds.conf.default
   CONFIG_FILE: .config-nsy_g68-plus
   DIY_P1_SH: diy-part1.sh
@@ -76,9 +76,14 @@ jobs:
           cd openwrt
           $GITHUB_WORKSPACE/$DIY_P1_SH
           git fetch origin --tags
-          latest_tag=$(git describe --tags $(git rev-list --tags --max-count=1))
-          git checkout -f $latest_tag
-          echo $latest_tag > immortalwrt_version
+          if [ -n "$(git tag --list)" ]; then
+            latest_tag=$(git describe --tags "$(git rev-list --tags --max-count=1)")
+            git checkout -f "$latest_tag"
+          else
+            latest_tag="main"
+            git checkout -f main
+          fi
+          echo "$latest_tag" > immortalwrt_version
           ./scripts/feeds update -a && ./scripts/feeds install -a
 
       - name: Update feeds
